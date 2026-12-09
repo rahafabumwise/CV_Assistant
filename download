@@ -1,0 +1,21 @@
+# secrets
+.env
+# model checkpoints and big files never go in Git
+outputs/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+# python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+# Phase 3: model files never go in Git (they live on the private Hugging Face org)
+*.gguf
+phase3_work/
+merged/
+_unsloth_temporary_saved_buffers/
+unsloth_compiled_cache/
+results/phase3/unsloth_smoke/

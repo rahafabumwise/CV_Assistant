@@ -72,3 +72,104 @@ generation:
   do_sample: false       # greedy decoding (temperature 0)
   num_beams: 1
   max_new_tokens: 128    # same maximum answer length for every model
+
+# =====================================================================================
+# Phase 3 — LoRA, QLoRA, Unsloth and local deployment
+# Everything above this line is Phase 2 and is NOT changed by Phase 3.
+# train_unsloth.py and merge_and_convert.py read ONLY this block (plus `seed`, `paths`
+# and `generation` above). If the Part A settings change, edit them HERE, once.
+# One-run overrides also work:  python train_unsloth.py --set phase3.training.learning_rate=2e-4
+# =====================================================================================
+phase3:
+  # "provisional" until the Part A owner confirms the final settings, then "final".
+  # Every result file records this value, so provisional numbers are never mistaken for final ones.
+  part_a_config_status: provisional
+
+  base_model: Qwen/Qwen3-1.7B   # the same model for every Phase 3 run
+  enable_thinking: false         # Qwen3 thinking mode off, in training AND in generation
+  max_length: 256                # longest formatted pair is 79 tokens -> nothing is truncated
+
+  data:                          # the Phase 2 SFT split, reused unchanged (paths.sft_train / sft_validation)
+    expected_train_examples: 301
+    expected_validation_examples: 34
+    expected_test_questions: 30
+    fail_on_ngram_overlap: true  # stop if a training pair shares an 8-word sequence with a test question
+
+  # Identical for LoRA, QLoRA and Unsloth (copied from the Part A notebook, cell "LORA_CONFIG")
+  lora:
+    r: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    bias: none
+    target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+  # 4-bit settings of the Part A QLoRA run (cell "bnb_config"). Unsloth's own 4-bit
+  # loading is CHECKED against these values; the run stops if they differ.
+  quantization:
+    load_in_4bit: true
+    bnb_4bit_quant_type: nf4
+    bnb_4bit_compute_dtype: float16
+    bnb_4bit_use_double_quant: true
+
+  # Copied from the Part A notebook (cell "TRAINING_CONFIG"); T4 -> fp16, never bf16
+  training:
+    num_train_epochs: 3
+    per_device_train_batch_size: 1
+    per_device_eval_batch_size: 1
+    gradient_accumulation_steps: 8      # effective batch size 8
+    learning_rate: 1.0e-4
+    weight_decay: 0.01
+    warmup_ratio: 0.05
+    lr_scheduler_type: linear           # Trainer default; Part A did not change it
+    max_grad_norm: 1.0
+    optim: adamw_torch
+    fp16: true
+    bf16: false
+    logging_steps: 10
+    eval_strategy: epoch                # 38 steps per epoch -> inside the 25–50 step range
+    eval_steps: null                    # only used if eval_strategy is "steps"
+    save_strategy: epoch
+    save_total_limit: 2
+    gradient_checkpointing: true
+    expected_optimizer_steps: 114       # ceil(301 / 8) * 3; the run stops if this differs
+
+  unsloth:
+    # Unsloth silently swaps "Qwen/Qwen3-1.7B" for its own pre-quantized "dynamic" 4-bit
+    # checkpoint, which leaves some layers unquantized. That would NOT be the same model
+    # as the QLoRA run, so we force it to load (and quantize) the original repo.
+    use_exact_model_name: true
+    # "unsloth" = Unsloth's own gradient checkpointing (part of what is being tested).
+    # Set to true to use the standard Hugging Face method instead.
+    use_gradient_checkpointing: unsloth
+    smoke_test_steps: 60                # the professor's suggested smoke test (max_steps=60)
+
+  # Where things go. results_dir is committed to Git (small files only); the others are not.
+  outputs:
+    results_dir: results/phase3
+    work_dir: /content/phase3_work      # checkpoints, merged model, GGUF (local Colab disk)
+    drive_backup_dir: /content/drive/MyDrive/CV_Assistant/experiments/phase3   # used only if Drive is mounted
+
+  # Hugging Face (private team organization). Tokens come from Colab Secrets / HF_TOKEN, never from this file.
+  hub:
+    organization: cv-assistant-team11
+    lora_repo: cv-assistant-team11/team11-lora
+    qlora_repo: cv-assistant-team11/team11-qlora
+    unsloth_repo: cv-assistant-team11/team11-qlora-unsloth   # optional; Part B adapter
+    gguf_repo: cv-assistant-team11/team11-gguf
+    private: true
+
+  # Part C, Step 1. Set adapter to the BEST Part A adapter once the team has graded LoRA and QLoRA.
+  merge:
+    adapter: null                       # Hub repo id (e.g. cv-assistant-team11/team11-qlora) or local folder
+    adapter_method: null                # "lora" or "qlora" (recorded in the results)
+    adapter_status: provisional         # "provisional" for pipeline tests, "final" for the real merge
+    verify_question_ids: ["1", "6", "16", "28"]   # 3 normal questions + 1 that must be refused
+    compare_with_4bit_base: true        # also answer with the adapter on the 4-bit base (QLoRA only)
+
+  # Part C, Step 2
+  gguf:
+    llama_cpp_repo: https://github.com/ggml-org/llama.cpp.git
+    llama_cpp_ref: null                 # null = latest; put a commit hash here to reproduce exactly
+    file_stem: team11-qwen3-1.7b-cv-assistant
+    outtype: f16
+    quant_type: Q4_K_M
