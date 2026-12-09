@@ -1,0 +1,248 @@
+{
+  "run": "unsloth",
+  "status": "provisional",
+  "method": "QLoRA with Unsloth",
+  "base_model": "Qwen/Qwen3-1.7B",
+  "gpu": {
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "total_memory_gib": 14.563,
+    "free_memory_gib_at_start": 14.461,
+    "compute_capability": "7.5",
+    "cuda_version_torch": "13.0",
+    "bf16_supported": false
+  },
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.1",
+    "peft": "0.18.0",
+    "accelerate": "1.11.0",
+    "bitsandbytes": "0.50.2",
+    "tokenizers": "0.22.1",
+    "trl": "1.15.0",
+    "unsloth": "2026.12.5",
+    "unsloth_zoo": "2026.12.4",
+    "xformers": null,
+    "triton": "3.8.0",
+    "huggingface-hub": "0.36.2",
+    "safetensors": "0.8.0",
+    "datasets": "4.8.5"
+  },
+  "settings_fingerprint": {
+    "base_model": "Qwen/Qwen3-1.7B",
+    "seed": 42,
+    "max_length": 256,
+    "enable_thinking": false,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "quant_type": "nf4",
+    "double_quant": true,
+    "compute_dtype": "float16",
+    "num_train_epochs": 3,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.05,
+    "lr_scheduler_type": "linear",
+    "max_grad_norm": 1.0,
+    "optim": "adamw_torch",
+    "fp16": true,
+    "eval_strategy": "epoch",
+    "expected_optimizer_steps": 114
+  },
+  "trainer_arguments": {
+    "eval_strategy": "epoch",
+    "per_device_train_batch_size": 1,
+    "per_device_eval_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "num_train_epochs": 3,
+    "max_steps": -1,
+    "lr_scheduler_type": "linear",
+    "warmup_ratio": 0.05,
+    "logging_steps": 10,
+    "save_strategy": "epoch",
+    "save_total_limit": 2,
+    "seed": 42,
+    "data_seed": 42,
+    "bf16": false,
+    "fp16": true,
+    "load_best_model_at_end": true,
+    "metric_for_best_model": "eval_loss",
+    "optim": "adamw_torch",
+    "gradient_checkpointing": false
+  },
+  "unsloth_settings": {
+    "use_exact_model_name": true,
+    "use_gradient_checkpointing": "unsloth",
+    "smoke_test_steps": 60,
+    "dtype": "float16",
+    "max_seq_length": 256,
+    "fused_lora_dropout": true
+  },
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "quantization_config_expected": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_compute_dtype": "float16",
+    "bnb_4bit_use_double_quant": true
+  },
+  "quantization_check": {
+    "config_quantization_config": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_compute_dtype": "torch.float16",
+      "bnb_4bit_quant_storage": null,
+      "llm_int8_skip_modules": [
+        "lm_head",
+        "multi_modal_projector",
+        "merger",
+        "modality_projection",
+        "mm_projector",
+        "router",
+        "mlp.gate",
+        "block_sparse_moe.gate",
+        "moe.gate",
+        "shared_expert_gate",
+        "mamba",
+        "audio_tower",
+        "vision_tower",
+        "visual",
+        "vision_embedder",
+        "embed_vision",
+        "embed_audio",
+        "score",
+        "classifier",
+        "qa_outputs"
+      ]
+    },
+    "linear4bit_modules": 196,
+    "targeted_linear4bit_modules": 196,
+    "expected_targeted_linear4bit_modules": 196,
+    "unquantized_linear_modules": [
+      "lm_head"
+    ],
+    "observed_quant_states": [
+      {
+        "quant_type": "nf4",
+        "double_quant": true,
+        "blocksize": 64,
+        "compute_dtype": "float16",
+        "original_dtype": "float16"
+      }
+    ],
+    "matches_config": true,
+    "problems": [],
+    "loaded_repo": "Qwen/Qwen3-1.7B"
+  },
+  "data": {
+    "sft_train": {
+      "path": "data/sft/train.jsonl",
+      "sha256": "f28d01d3ceaa3d452db2021e1a2b71794f031d8d8ce8ab7d48b89edf2fcfb2a8"
+    },
+    "sft_validation": {
+      "path": "data/sft/validation.jsonl",
+      "sha256": "4625407adc331b02ae826fa5cae23adf5fcab090827dfbfd18ce23cc342acad4"
+    },
+    "test_questions": {
+      "path": "tests/test_questions.csv",
+      "sha256": "d59246856cc915107dd43a7add3cf4b23678bddd7c1a8ff2f8853f616b13b81b"
+    }
+  },
+  "leakage_check": {
+    "exact_question_matches": 0,
+    "shared_8gram_rows": [],
+    "checked_rows": 335,
+    "test_questions": 30
+  },
+  "loss_mask_check": {
+    "examples_checked": 301,
+    "mismatches": 0,
+    "supervised_tokens_total": 5318,
+    "tokens_total": 14301,
+    "max_length_seen": 79,
+    "truncated": 0,
+    "padding_check": {
+      "batch_ids": [
+        "sft_074",
+        "sft_306"
+      ],
+      "padded_positions": 49,
+      "all_padded_labels_are_-100": true
+    },
+    "examples": [
+      {
+        "id": "sample_002",
+        "masked_prompt_text (no loss)": "<|im_start|>user\nAn employer has asked for references. Should I add them to my CV or send them separately?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "supervised_text (loss)": "Send a separate reference sheet, unless the employer gives different submission instructions. Match its visual style to your CV and cover letter.<|im_end|>\n",
+        "n_tokens": 58,
+        "n_supervised": 27
+      },
+      {
+        "id": "sample_004",
+        "masked_prompt_text (no loss)": "<|im_start|>user\nI am already at university. Should I still include my high school on my CV?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "supervised_text (loss)": "Usually, you can leave it out and focus on your university education. Consider keeping it if it shows an outstanding achievement or distinctive study, such as a specialized technology or arts program.<|im_end|>\n",
+        "n_tokens": 67,
+        "n_supervised": 38
+      },
+      {
+        "id": "sample_005",
+        "masked_prompt_text (no loss)": "<|im_start|>user\nWhat is the purpose of a short professional profile on a CV?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "supervised_text (loss)": "It gives the reader a quick introduction to your relevant strengths and achievements. Keep it brief and focused on the professional qualities you want the reader to notice.<|im_end|>\n",
+        "n_tokens": 57,
+        "n_supervised": 32
+      }
+    ]
+  },
+  "tokenizer_check": {
+    "identical_input_ids": "301/301",
+    "reference_pad_token": "<|endoftext|>",
+    "unsloth_pad_token": "<|endoftext|>",
+    "reference_eos_token": "<|im_end|>",
+    "unsloth_eos_token": "<|im_end|>",
+    "used_for_training": "reference Hugging Face tokenizer (same as Part A)"
+  },
+  "generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 128,
+    "enable_thinking": false,
+    "chat_template": "native Qwen3 (tokenizer.apply_chat_template)"
+  },
+  "known_differences_from_part_a": [
+    "Execution engine: Unsloth's patched model code and fused LoRA kernels instead of plain transformers+PEFT.",
+    "Gradient checkpointing: Unsloth's method (use_gradient_checkpointing='unsloth') instead of the Hugging Face one, unless phase3.unsloth.use_gradient_checkpointing is set to true.",
+    "No prepare_model_for_kbit_training(): Unsloth prepares the 4-bit model itself (it does not upcast the embedding matrix to fp32 the way PEFT's helper does).",
+    "LoRA dropout masks come from a different random-number sequence (fused kernel), so individual steps are not bit-identical even with the same seed.",
+    "LoRA weights are initialised by Unsloth with random_state=seed instead of PEFT under set_seed(seed)."
+  ]
+}

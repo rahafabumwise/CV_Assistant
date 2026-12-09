@@ -1,0 +1,13 @@
+Colab torch before install: 2.14.1+cu130
+
+### 2026-12-09 01:07:52.253030 dependencies (Part A pins + Unsloth deps, torch held)
+$ /usr/bin/python3 -m pip install -q -c /content/constraints.txt transformers==4.57.1 tokenizers==0.22.1 accelerate==1.11.0 peft==0.18.0 huggingface-hub==0.36.2 bitsandbytes>=0.45.5,!=0.46.0,!=0.48.0 trl>=0.18.2,!=0.19.0,<=1.15.0 datasets>=3.4.1,<5,!=4.0.*,!=4.1.0,!=4.4.*,!=4.5.0 torchao>=0.13.0 cut_cross_entropy einops msgspec tyro typer>=0.19,<0.29 json5 structlog nest-asyncio hf_transfer sentencepiece protobuf diffusers psutil rich pydantic certifi>=2026.10.19 pyyaml matplotlib
+exit 0
+
+
+
+### 2026-12-09 01:07:53.159069 unsloth + unsloth_zoo (no-deps)
+$ /usr/bin/python3 -m pip install -q -c /content/constraints.txt --no-deps unsloth==2026.12.5 unsloth_zoo==2026.12.4
+exit 0
+
+

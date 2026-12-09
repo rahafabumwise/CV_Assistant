@@ -1,0 +1,31 @@
+{
+  "written_before_training": "2026-12-09 01:15:55",
+  "inputs": {
+    "quantized_linear_parameters": 1409286144,
+    "embedding_parameters": 311164928,
+    "lora_parameters": 17432576,
+    "tokens_per_step": 79,
+    "seq_len": 79,
+    "batch_size": 1,
+    "double_quant": true
+  },
+  "parts": {
+    "weights_4bit_gib": 0.6562,
+    "quant_constants_gib": 0.0208,
+    "embeddings_fp16_gib": 0.5796,
+    "lora_weights_grads_adam_gib": 0.2598,
+    "activations_gib": 0.1302
+  },
+  "estimated_peak_allocated_gib_embeddings_fp16": 1.647,
+  "estimated_peak_allocated_gib_embeddings_fp32": 2.226,
+  "estimated_weights_only_gib": 1.257,
+  "assumptions": [
+    "4-bit NF4 weights: 0.5 byte per parameter in the 7 projection types of every decoder layer.",
+    "Quantization constants: one absmax per 64 weights; fp32 (4 B) without double quantization, or 8-bit (1 B) plus one fp32 value per 256 absmax values with double quantization.",
+    "The embedding matrix (tied with lm_head in Qwen3-1.7B) is not quantized: fp16 (2 B per parameter), or fp32 (4 B) if prepare_model_for_kbit_training() upcasts it, as in the standard PEFT QLoRA recipe.",
+    "LoRA parameters are trained in fp32: weight 4 B + gradient 4 B + AdamW m and v 8 B = 16 B per parameter.",
+    "Activations with gradient checkpointing: one saved fp16 hidden state per layer, one layer recomputed at a time, LoRA intermediate outputs, and the logits (fp16 output + fp32 copy for the loss + fp32 gradient).",
+    "Sequence length = the longest formatted training example (batch size 1), i.e. the worst step.",
+    "Not included: CUDA context (~0.3-0.5 GiB, not counted by torch.cuda.memory_allocated), allocator fragmentation, temporary dequantization buffers and kernel workspaces."
+  ]
+}

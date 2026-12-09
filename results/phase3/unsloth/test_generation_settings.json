@@ -1,0 +1,11 @@
+{
+  "do_sample": false,
+  "num_beams": 1,
+  "max_new_tokens": 128,
+  "enable_thinking": false,
+  "prompt": "native Qwen3 chat template, user turn only, add_generation_prompt=True",
+  "stop": "<|im_end|> (tokenizer.eos_token_id)",
+  "model": "best Unsloth checkpoint on the 4-bit base, FastLanguageModel.for_inference()",
+  "hit_max_new_tokens": 0,
+  "questions": 30
+}

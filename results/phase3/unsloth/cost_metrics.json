@@ -1,0 +1,102 @@
+{
+  "run": "unsloth",
+  "status": "provisional",
+  "method": "QLoRA with Unsloth",
+  "base_model": "Qwen/Qwen3-1.7B",
+  "gpu_name": "Tesla T4",
+  "gpu_total_memory_gib": 14.563,
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.1",
+    "peft": "0.18.0",
+    "bitsandbytes": "0.50.2",
+    "unsloth": "2026.12.5",
+    "unsloth_zoo": "2026.12.4",
+    "accelerate": "1.11.0"
+  },
+  "trainable_parameters": 17432576,
+  "total_parameters_logical": 1738007552,
+  "trainable_percent": 1.0030207279559622,
+  "total_parameters_physical_numel": 1033364480,
+  "note": "logical = PEFT get_nb_trainable_parameters(); physical numel undercounts packed 4-bit weights",
+  "expected_trainable_parameters": 17432576,
+  "measurement": {
+    "procedure": "separate process; reset_peak_memory_stats() + synchronize() at the start of each window",
+    "mem_before_load_gib": 0.0,
+    "model_loaded_allocated_gib": 1.3222,
+    "peak_allocated_load_gib": 2.4165,
+    "peak_allocated_training_gib": 4.3864,
+    "peak_reserved_training_gib": 4.4199,
+    "peak_allocated_whole_run_gib": 4.3864
+  },
+  "measurement_clean": true,
+  "memory_estimate_gib": {
+    "embeddings_fp16": 1.647,
+    "embeddings_fp32": 2.226
+  },
+  "estimate_minus_measured_training_peak_gib": -2.7394,
+  "training_seconds": 215.81,
+  "training_minutes": 3.6,
+  "trainer_train_runtime_s": 215.2819,
+  "optimizer_steps": 114,
+  "expected_optimizer_steps": 114,
+  "final_train_loss_reported_by_trainer": 1.6614500681559246,
+  "validation_losses": [
+    {
+      "step": 38,
+      "epoch": 1.0,
+      "eval_loss": 0.9433141350746155
+    },
+    {
+      "step": 76,
+      "epoch": 2.0,
+      "eval_loss": 0.8953272104263306
+    },
+    {
+      "step": 114,
+      "epoch": 3.0,
+      "eval_loss": 0.9072633385658264
+    }
+  ],
+  "best_validation_loss": 0.8953272104263306,
+  "best_checkpoint": "checkpoint-76",
+  "best_step": 76,
+  "re_evaluated_best_validation_loss": 0.8953272104263306,
+  "adapter_files_mb": 66.551,
+  "adapter_folder_mb": 81.702,
+  "adapter_local_path": "/content/phase3_work/unsloth/adapter",
+  "settings_fingerprint": {
+    "base_model": "Qwen/Qwen3-1.7B",
+    "seed": 42,
+    "max_length": 256,
+    "enable_thinking": false,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "quant_type": "nf4",
+    "double_quant": true,
+    "compute_dtype": "float16",
+    "num_train_epochs": 3,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.05,
+    "lr_scheduler_type": "linear",
+    "max_grad_norm": 1.0,
+    "optim": "adamw_torch",
+    "fp16": true,
+    "eval_strategy": "epoch",
+    "expected_optimizer_steps": 114
+  },
+  "quality": "fill in from graded test_predictions.csv (python -m src.phase3_compare)"
+}
