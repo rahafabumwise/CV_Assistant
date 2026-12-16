@@ -1,0 +1,105 @@
+{
+  "status": "final",
+  "adapter": "cv-assistant-team11/cv-assistant-qlora",
+  "method": "qlora",
+  "base_model": "Qwen/Qwen3-1.7B",
+  "merged_dir": "/content/phase3_work/deployment/merged",
+  "llama_cpp": {
+    "repo": "https://github.com/ggml-org/llama.cpp.git",
+    "commit": "7b923e60af99239b876f33c192b736623ab573cf",
+    "commit_date": "Wed Dec 16 12:23:06 2026 +0200",
+    "quantize_binary": "/content/phase3_work/llama.cpp/build/bin/llama-quantize"
+  },
+  "commands": {
+    "convert": "python convert_hf_to_gguf.py /content/phase3_work/deployment/merged --outfile team11-qwen3-1.7b-cv-assistant-F16.gguf --outtype f16",
+    "quantize": "llama-quantize team11-qwen3-1.7b-cv-assistant-F16.gguf team11-qwen3-1.7b-cv-assistant-Q4_K_M.gguf Q4_K_M"
+  },
+  "seconds": {
+    "convert_f16": 43.4,
+    "quantize": 191.2
+  },
+  "f16": {
+    "file": "team11-qwen3-1.7b-cv-assistant-F16.gguf",
+    "size_bytes": 3447349088,
+    "size_gib": 3.2106,
+    "magic_ok": true,
+    "gguf_version": 3,
+    "architecture": "qwen3",
+    "name": "Merged",
+    "file_type": 1,
+    "file_type_name": "MOSTLY_F16",
+    "quantization_version": 2,
+    "context_length": 40960,
+    "block_count": 28,
+    "tensor_count": 310,
+    "tensor_types": {
+      "F16": 197,
+      "F32": 113
+    },
+    "tokenizer_model": "gpt2",
+    "tokenizer_pre": "qwen2",
+    "vocab_size": 151936,
+    "eos_token_id": 151645,
+    "padding_token_id": 151643,
+    "bos_token_id": 151643,
+    "add_bos_token": false
+  },
+  "q4_k_m": {
+    "file": "team11-qwen3-1.7b-cv-assistant-Q4_K_M.gguf",
+    "size_bytes": 1107414592,
+    "size_gib": 1.0314,
+    "magic_ok": true,
+    "gguf_version": 3,
+    "architecture": "qwen3",
+    "name": "Merged",
+    "file_type": 15,
+    "file_type_name": "MOSTLY_Q4_K_M",
+    "quantization_version": 2,
+    "context_length": 40960,
+    "block_count": 28,
+    "tensor_count": 310,
+    "tensor_types": {
+      "F32": 113,
+      "Q6_K": 29,
+      "Q4_K": 168
+    },
+    "tokenizer_model": "gpt2",
+    "tokenizer_pre": "qwen2",
+    "vocab_size": 151936,
+    "eos_token_id": 151645,
+    "padding_token_id": 151643,
+    "bos_token_id": 151643,
+    "add_bos_token": false
+  },
+  "size": {
+    "f16_bytes": 3447349088,
+    "q4_k_m_bytes": 1107414592,
+    "f16_gib": 3.211,
+    "q4_k_m_gib": 1.031,
+    "reduction_bytes": 2339934496,
+    "reduction_percent": 67.88,
+    "q4_as_fraction_of_f16": 0.3212
+  },
+  "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+  "chat_template_note": "Qwen3 template embedded in the GGUF. It turns thinking off only when the caller passes enable_thinking=false (or the deployer's template adds an empty <think></think> block).",
+  "q4_k_m_sha256": "c874684373d629c3f95e140b2b0627f13d8ea8af8d444f5ede250409167c20e6",
+  "checks": {
+    "magic_bytes_GGUF": true,
+    "architecture_is_qwen3": true,
+    "q4_file_type_is_Q4_K_M": true,
+    "same_tensor_count_f16_q4": true,
+    "block_count_matches_hf": true,
+    "vocab_size_matches_hf_config": true,
+    "eos_is_im_end": true,
+    "padding_matches_tokenizer": true,
+    "chat_template_identical_to_tokenizer": true,
+    "chat_template_supports_enable_thinking": true,
+    "has_q4_K_tensors": true
+  },
+  "all_checks_passed": true,
+  "gguf_smoke_test": {
+    "question_id": "1",
+    "prompt_format": "Qwen3 template, thinking off",
+    "output_tail": "alty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64\n\ttop_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\n0.04.814.478 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy \n0.04.814.609 I generate: n_ctx = 40960, n_batch = 2048, n_predict = 128, n_keep = 0\n0.04.814.637 I \n0.09.261.853 I common_perf_print:    sampling time =      14.14 ms\n0.09.261.855 I common_perf_print:    samplers time =       3.14 ms /    43 tokens\n0.09.261.862 I common_perf_print:        load time =    1745.48 ms\n0.09.261.865 I common_perf_print: prompt eval time =    1739.10 ms /    26 tokens (   66.89 ms per token,    14.95 tokens per second)\n0.09.261.870 I common_perf_print:        eval time =    2692.17 ms /    16 runs   (  168.26 ms per token,     5.94 tokens per second)\n0.09.261.871 I common_perf_print:       total time =    4453.40 ms /    42 tokens\n0.09.261.873 I common_perf_print: unaccounted time =       8.00 ms /   0.2 %      (total - sampling - prompt eval - eval) / (total)\n0.09.261.873 I common_perf_print:    graphs reused =         15\n0.09.261.874 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)\n"
+  }
+}
