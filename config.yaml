@@ -83,7 +83,7 @@ generation:
 phase3:
   # "provisional" until the Part A owner confirms the final settings, then "final".
   # Every result file records this value, so provisional numbers are never mistaken for final ones.
-  part_a_config_status: provisional
+  part_a_config_status: final        # Part A revised notebook (Dec 2026): professor's settings, both runs redone
 
   base_model: Qwen/Qwen3-1.7B   # the same model for every Phase 3 run
   enable_thinking: false         # Qwen3 thinking mode off, in training AND in generation
@@ -116,22 +116,22 @@ phase3:
     num_train_epochs: 3
     per_device_train_batch_size: 1
     per_device_eval_batch_size: 1
-    gradient_accumulation_steps: 8      # effective batch size 8
-    learning_rate: 1.0e-4
+    gradient_accumulation_steps: 16     # effective batch size 16 (professor's setting)
+    learning_rate: 2.0e-4
     weight_decay: 0.01
-    warmup_ratio: 0.05
+    warmup_ratio: 0.10
     lr_scheduler_type: linear           # Trainer default; Part A did not change it
     max_grad_norm: 1.0
     optim: adamw_torch
     fp16: true
     bf16: false
     logging_steps: 10
-    eval_strategy: epoch                # 38 steps per epoch -> inside the 25–50 step range
+    eval_strategy: epoch                # 19 steps per epoch, as in Part A
     eval_steps: null                    # only used if eval_strategy is "steps"
     save_strategy: epoch
     save_total_limit: 2
     gradient_checkpointing: true
-    expected_optimizer_steps: 114       # ceil(301 / 8) * 3; the run stops if this differs
+    expected_optimizer_steps: 57        # ceil(301 / 16) * 3; the run stops if this differs
 
   unsloth:
     # Unsloth silently swaps "Qwen/Qwen3-1.7B" for its own pre-quantized "dynamic" 4-bit
