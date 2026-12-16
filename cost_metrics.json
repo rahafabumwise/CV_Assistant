@@ -1,21 +1,21 @@
 {
-  "method": "LORA",
+  "method": "QLORA",
   "base_model": "Qwen/Qwen3-1.7B",
   "seed": 42,
   "learning_rate": 0.0002,
   "warmup_ratio": 0.1,
   "effective_batch_size": 16,
   "epochs": 3,
-  "best_validation_loss": 0.8655993938446045,
-  "training_seconds_including_evaluation_and_checkpoint_overhead": 530.948,
+  "best_validation_loss": 0.9037169218063354,
+  "training_seconds_including_evaluation_and_checkpoint_overhead": 704.793,
   "trainable_parameters": 17432576,
   "total_parameters": 1738007552,
   "trainable_percent": 1.003021,
   "peak_gpu_memory": {
-    "peak_allocated_gib": 3.6354,
-    "peak_reserved_gib": 4.4766
+    "peak_allocated_gib": 2.8548,
+    "peak_reserved_gib": 3.6152
   },
   "adapter_files_size_mb": 66.551,
-  "best_checkpoint": "/content/CV_Assistant/lora_checkpoints/checkpoint-38",
+  "best_checkpoint": "/content/CV_Assistant/qlora_checkpoints/checkpoint-38",
   "optimizer_steps": 57
 }
