@@ -4,10 +4,10 @@
 | Peak GPU memory, whole run (load + training) | GiB | pending | 4.3864 |  |  |  |  |
 | Peak GPU memory reserved, training window | GiB | pending | 4.4199 |  |  |  |  |
 | Model loaded (allocated after load + LoRA) | GiB | pending | 1.3222 |  |  |  |  |
-| Training time (wall clock of trainer.train()) | s | pending | 215.8100 |  |  |  |  |
-| Optimizer steps |  | pending | 114 |  |  |  |  |
-| Best validation loss |  | pending | 0.8953 |  |  |  |  |
-| Best checkpoint |  | pending | checkpoint-76 |  |  |  |  |
+| Training time (wall clock of trainer.train()) | s | pending | 218.2800 |  |  |  |  |
+| Optimizer steps |  | pending | 57 |  |  |  |  |
+| Best validation loss |  | pending | 0.9042 |  |  |  |  |
+| Best checkpoint |  | pending | checkpoint-38 |  |  |  |  |
 | Trainable parameters |  | pending | 17432576 |  |  |  |  |
 | Total parameters (logical) |  | pending | 1738007552 |  |  |  |  |
 | Trainable % | % | pending | 1.0030 |  |  |  |  |
