@@ -1,0 +1,331 @@
+﻿id,question,expected_answer,should_refuse,difficulty,source,model_answer,grader1,grader2,final_score,error_category,note
+1,What contact information should I put at the top of my first CV?,"Include your professional name, email address, phone number, and city or region. Relevant professional links may also be included.",0,easy,data/cpt/documents/tru_modern_resume_formatting.txt | Common Layout: Name & Contact Information; data/cpt/documents/tru_overall_format.txt | Final paragraph: contact and professional links,"When you're preparing your first CV, it's important to include **clear and professional contact information** at the top. This helps employers quickly find your details and reach out to you. Here's what you should include:
+
+---
+
+### **Contact Information at the Top of Your CV**
+
+#### **1. Name**
+- **Full name** (e.g., ""John Doe"")
+- **Job Title** (if applicable, e.g., ""Marketing Specialist"")
+
+#### **2. Email Address**
+- **Professional email** (e.g., ""john.doe@email.com"")
+
+#### **3. Phone Number**
+- **Phone number** (e",0.5,0.5,0.5,,
+2,What details should I include for my university degree?,"Give the full degree name, institution name and location, and graduation date or expected graduation date.",0,easy,data/cpt/documents/tru_education_training_and_certificates.txt | Paragraph 1,"When applying for a university degree, it's important to include relevant details that showcase your academic background, skills, experiences, and goals. Here's a structured list of key details you should include:
+
+---
+
+### **1. Academic Background**
+- **Degree Type**: Bachelor’s, Master’s, PhD, etc.
+- **Program Name**: Full name of the program (e.g., ""Biology"" or ""Computer Science"").
+- **University Name**: The institution you are applying to.
+- **Year of Graduation (if applicable)**: If you're applying for a degree, include the year you graduated or the year you're currently enrolled",0,0.5,0,,graders disagreed; final = the lower of the two scores
+3,Should I save the internship job description before I start writing my CV?,Yes. Save a copy so you can tailor your CV to the requirements even if the employer removes the posting.,0,easy,data/cpt/documents/oregon_cv_preparation.txt | Opening paragraph; Technical Writing PDF p.193 (printed p.185),"Yes, it's a good idea to save the **internship job description** before you start writing your **CV**, for a few key reasons:
+
+---
+
+### 1. **Understand the Role and Requirements**
+The job description will give you a clear idea of:
+- **What the internship entails**
+- **Key responsibilities**
+- **Skills and qualifications required**
+- **Work environment**
+- **Reporting structure**
+- **Timeline and duration**
+
+This helps you tailor your CV to match the role and highlight the skills you have that align with the job.
+
+---
+
+### 2. **Avoid Misrepresentation**
+If you're applying for an internship",1,1,1,,
+4,Should I list my newest or oldest job first?,"List the most recent job first, followed by earlier jobs in reverse chronological order.",0,easy,data/cpt/documents/tru_employment_or_work_experience.txt | Paragraph 6,"Whether you should list your **newest** or **oldest** job first depends on the **purpose** of the job listing and the **audience** you're targeting. Here's a breakdown to help you decide:
+
+---
+
+### ✅ **If you're applying for a new job:**
+- **List your newest job first.**
+- This shows you're actively seeking new opportunities and are not just ""recycling"" your past experience.
+- It also highlights your most recent skills and achievements, which are often more relevant for a new role.
+
+---
+
+### ✅ **If you're updating your resume or LinkedIn profile:**
+-",0,1,0,,graders disagreed; final = the lower of the two scores
+5,What basic details should I include for each job on my CV?,"Include the job title, organization name, location, and employment dates.",0,easy,data/cpt/documents/tru_employment_or_work_experience.txt | Paragraph 2,"When creating a **CV**, it's important to include **basic details** that make your profile clear, professional, and easy to read. Here's a breakdown of what to include for each section of your CV:
+
+---
+
+### **1. Personal Information**
+- **Full Name**
+- **Email Address**
+- **Phone Number**
+- **LinkedIn Profile (if applicable)**
+- **Physical Address (optional, but good for local jobs)**
+- **Date of Birth (optional, but may be required for age-related roles)**
+
+---
+
+### **2. Professional Summary or Objective**
+- A brief, one-sentence or short paragraph summar",0,0,0,,
+6,Which verb tense should I use for a job I already left?,Use past tense for a previous role.,0,easy,data/cpt/documents/tru_employment_or_work_experience.txt | Paragraph 5,"When you're asking about the **verb tense** to use for a **job you already left**, the answer depends on **what you're trying to express**.
+
+### 1. **If you're describing a past action (the job itself):**
+You would use the **past tense**.
+
+**Example:**
+- I **left** the job.
+- I **was** employed at that company.
+- I **had** left the job before the meeting.
+
+### 2. **If you're describing a past action that happened before another event (e.g., a meeting, a decision, etc.):**
+You would use",0,1,0,,graders disagreed; final = the lower of the two scores
+7,What is a transferable skill?,A skill developed through experience that can be used in another job or industry.,0,easy,data/cpt/documents/tru_transferable_skills.txt | What are Transferable Skills?,"A **transferable skill** is a skill that can be applied to different jobs, industries, or roles, and is valuable across various contexts. These skills are not specific to a single job or industry and can be used in many different settings.
+
+### Key Characteristics of Transferable Skills:
+
+1. **Versatility**: They can be applied in different jobs or industries.
+2. **Transferability**: They can be transferred from one job to another.
+3. **Value-Neutral**: They are not tied to a specific job role or company.
+4. **Skill-Based**: They are based on skills rather than specific job duties.
+
+### Examples of",1,1,1,,
+8,Do I have to include a hobbies section?,No. Hobbies are optional and should add relevant or meaningful information.,0,easy,data/cpt/documents/tru_hobbies_interest.txt | Paragraphs 1 and 3,"Whether you need to include a **hobbies** section depends on the **purpose** of the resume or cover letter. Here's a breakdown to help you decide:
+
+---
+
+### ✅ **If you're applying for a job:**
+- **Yes, it's recommended** to include a **hobbies section** (or a separate ""interests"" section).
+- It shows **your personality**, **passions**, and **soft skills**.
+- It can also help you **connect with the company** (e.g., if the job involves creative work, team-building, or collaboration).
+
+---
+
+### ✅ **If you're applying",0,0.5,0,,graders disagreed; final = the lower of the two scores
+9,Can volunteering help my CV if I have little paid work experience?,"Yes. Relevant volunteering can show initiative, responsibility, and transferable skills when paid experience is limited.",0,easy,data/cpt/documents/tru_volunteering_community_involvement.txt | Paragraphs 1-2,"Yes, volunteering can definitely help improve your CV, even if you have little paid work experience. Here's how:
+
+---
+
+### **1. Demonstrates Initiative and Responsibility**
+- **Volunteering** shows that you're proactive, willing to take on responsibilities, and committed to helping others.
+- Employers value **initiative** and **responsibility**, which are key traits in any job.
+
+---
+
+### **2. Builds Soft Skills**
+- Volunteering helps develop **communication**, **teamwork**, **problem-solving**, and **leadership** skills.
+- These are highly valued in all types of jobs and can make you stand out",1,1,1,,
+10,What is an accomplishment statement?,"A description of what you did and its impact, which may explain how, why, or for whom you did it.",0,easy,data/cpt/documents/tru_modern_resume_formatting.txt | Accomplishment Statements,"An **accomplishment statement** is a concise and specific description of **achievements, skills, and contributions** that you have made in your professional or personal life. It is often used in job applications, interviews, or when seeking recognition for your work.
+
+### Key Features of an Accomplishment Statement:
+
+1. **Specific and Quantifiable**: It should include specific details and measurable results.
+2. **Relevant to the Role**: It should highlight skills and experiences that are relevant to the position you're applying for.
+3. **Positive and Professional**: It should be written in a positive and professional tone.
+4. **Tailored",1,1,1,,
+11,Give me two action verbs from the guide that I could use to start a CV bullet.,"Examples include Created and Organized. Accept any two distinct action verbs listed in the source, used appropriately.",0,easy,data/cpt/documents/tru_action_verbs.txt | Action Verb Table,"Sure! Here are two action verbs you can use to start a CV bullet point:
+
+1. **Led**  
+2. **Managed**
+
+These verbs are strong and effective for highlighting your leadership and responsibility in professional roles. Let me know if you'd like more options!",0.5,0.5,0.5,,
+12,Which layout does the overall-format guide recommend for readability: one column or two?,A single-column layout.,0,easy,data/cpt/documents/tru_overall_format.txt | Relevant layout/contact discussion (Overall-Format.pdf pp.1-2),"The **overall-format guide** (often referred to in the context of **Microsoft Word** or **Microsoft Office**) typically recommends **one-column layout** for readability, especially when the content is **text-based** and not heavily visual.
+
+### Key Reasons for One-Column Layout:
+1. **Readability**: A single column makes it easier to read text, especially for long documents or articles.
+2. **Consistency**: It aligns with standard formatting practices for most types of documents (e.g., reports, essays, articles).
+3. **Simplicity**: It reduces visual clutter and makes the content more focused.
+
+### When",1,1,1,,
+13,What body-text font size does the TRU formatting guide suggest?,"10 to 12 points, with the name and headings allowed to differ.",0,easy,data/cpt/documents/tru_modern_resume_formatting.txt | Resume Formatting and Applicant Tracking Systems: font-size bullet,"The **TRU (Text Rendering Utility)** formatting guide, which is part of the **Adobe Typekit** service, typically suggests using **body-text font sizes** of **16px or 18px** for standard web typography. These sizes are commonly used for body text in web design and are consistent with the general practice of using **16px** for smaller text and **18px** for larger body text.
+
+However, the exact recommendation can vary depending on the specific use case, such as:
+
+- **Headings**: Often use **24px** or **32px**
+- **Subheadings",0,0,0,,
+14,What does a functional or skills-based resume organize its main section around?,It groups relevant skills and achievements into categories rather than organizing that main section by individual jobs. It can still include a brief employment-history section.,0,easy,data/cpt/documents/oregon_resume_formats.txt | Formats: Chronological Resume vs. Functional (Skills) Resume; Technical Writing PDF p.197 (printed p.189),"A **functional or skills-based resume** organizes its main sections around **skills and achievements**, rather than around your educational background or work experience.
+
+### Key Sections in a Functional or Skills-Based Resume:
+
+1. **Summary or Objective**  
+   - A brief overview of your professional background, skills, and career goals.
+
+2. **Skills**  
+   - A list of key skills, often categorized into areas like:
+     - Technical skills (e.g., programming, design, data analysis)
+     - Soft skills (e.g., communication, leadership, problem-solving)
+     - Language skills
+     - Certifications
+
+3. **Work",0,1,0,,graders disagreed; final = the lower of the two scores
+15,Should portfolio or LinkedIn links be clickable in a digital CV?,"Yes. Keep relevant links short, clear, and clickable.",0,easy,data/cpt/documents/tru_overall_format.txt | Final paragraph,"Whether to make **portfolio or LinkedIn links clickable** in a **digital CV** depends on the **purpose** and **audience** of the CV. Here's a breakdown to help you decide:
+
+---
+
+### ✅ **Why Make Links Clickable?**
+
+1. **Professionalism and Credibility**  
+   - Clickable links (like a portfolio or LinkedIn profile) show that you're organized and professional.
+   - They can be used to showcase your work, projects, or professional network.
+
+2. **Enhanced Visibility**  
+   - Clickable links can increase the visibility of your work or network, making it easier for",0,0.5,0,,graders disagreed; final = the lower of the two scores
+16,"I worked in a cafe, but I am applying for an office internship. How can that experience be useful?","Describe transferable skills from the cafe role, such as teamwork, communication, or customer service, and explain how you demonstrated them. Connect them to the internship requirements.",0,medium,data/cpt/documents/tru_transferable_skills.txt | How to Apply Transferable Skills; data/cpt/documents/tru_modern_resume_formatting.txt | Accomplishment Statements,"It's great that you have a background in a cafe! Even though it's not an office internship, the experience you've gained can be incredibly valuable when applying for an office internship. Here's how you can highlight that experience in your application:
+
+---
+
+### 1. **Developed Time Management and Customer Service Skills**
+- **Why it's useful:** Office internships often require strong time management and customer service skills. Working in a cafe helps you learn how to manage multiple tasks, meet deadlines, and interact with customers efficiently.
+- **How to highlight:** ""I learned to manage my time effectively and maintain a high level of customer service",0,1,0,,graders disagreed; final = the lower of the two scores
+17,My CV is crowded. Should I shrink all the text to fit more information?,"Keep the content concise and preserve readable text, consistent margins, and space between sections and bullets. Avoid squeezing everything together; the TRU guide suggests body text of 10 to 12 points.",0,medium,data/cpt/documents/tru_overall_format.txt | Relevant layout/contact discussion (Overall-Format.pdf pp.1-2); data/cpt/documents/tru_modern_resume_formatting.txt | Resume Formatting and Applicant Tracking Systems,"Yes, if your CV is **crowded** and you're struggling to fit all your information without making it look cluttered or unprofessional, **shrinking the text** can be a good approach. However, it's important to **balance** between conciseness and clarity. Here's how you can approach it:
+
+---
+
+### ✅ **Why shrink your CV?**
+- **Avoid clutter** and make your CV more readable.
+- **Highlight key information** without overwhelming the reader.
+- **Improve your chances** of getting noticed by employers.
+
+---
+
+### 📝 **How to shrink your CV?**
+1. **",0,0,0,,
+18,I have class projects and personal projects. Do they all have to stay under Education?,"No. A separate Projects or Research section can highlight both academic and independent work. Describe your contribution, relevant skills, and results.",0,medium,data/cpt/documents/tru_education_training_and_certificates.txt | Paragraph 5,"Yes, **class projects and personal projects** can be under the **Education** category, but they are not strictly limited to that. The classification depends on the **purpose, scope, and context** of the project. Here's a breakdown:
+
+---
+
+### **1. Class Projects (School/College Projects)**
+- **Category**: **Education**
+- **Reason**: These are typically assigned by teachers or institutions and are part of the academic curriculum. They are designed to help students learn specific skills, concepts, or subjects.
+- **Examples**:
+  - Research papers
+  - Presentations
+  - Lab reports
+  - Group",0,0.5,0,,graders disagreed; final = the lower of the two scores
+19,I want to include my GPA. What context should I give with the number?,"State the grading scale as well as the GPA, because institutions use different scales. Include it when it is a relevant accomplishment.",0,medium,data/cpt/documents/tru_education_training_and_certificates.txt | Paragraph 2,"When including your GPA in a resume or application, it's important to provide context that shows how your academic performance aligns with the role or program you're applying for. Here are some common contexts you can use, depending on the situation:
+
+---
+
+### 1. **For a Resume:**
+- **Context with GPA:**
+  - ""Graduated with a **3.7 GPA** in [major] from [university] in [year].""
+  - ""Maintained a **3.8 GPA** during my undergraduate studies, with a focus on [specific area of study].""
+  - ""Achieved a **",0,0,0,,
+20,I received a scholarship. Should I just write its name?,"Explain why you received it, such as academic achievement or a particular accomplishment, so it provides evidence of relevant skills.",0,medium,data/cpt/documents/tru_education_training_and_certificates.txt | Paragraphs 2-3,"Whether or not you should write the name of the scholarship you received depends on the context and the purpose of the writing. Here are some considerations to help you decide:
+
+### 1. **If you're writing a letter of application or a resume:**
+   - **Yes, you should include the name of the scholarship.** It shows that you're aware of the opportunity and that you're actively seeking to take advantage of it.
+   - **Include the full name, grant amount, and deadline** (if applicable) to give the recipient enough information to act.
+
+### 2. **If you're writing a personal statement or a",0.5,0,0,,graders disagreed; final = the lower of the two scores
+21,My volunteer role is more relevant than my paid job. Where could I put it?,"You can put the highly relevant volunteer role in the main experience section. Clearly identify the role and organization, include dates, and describe your impact.",0,medium,data/cpt/documents/tru_volunteering_community_involvement.txt | Paragraph 3,"It's great that you're recognizing the value of your volunteer work and seeing how it aligns with your career goals. Here are some common places where you can showcase your volunteer experience, depending on your field and career path:
+
+---
+
+### **1. Resume (CV)**
+- **Include a separate ""Volunteer Experience"" section**.
+- **Highlight the purpose, responsibilities, and skills** you gained.
+- **Use action verbs** like ""organized,"" ""served,"" ""coordinated,"" ""led,"" ""supported,"" etc.
+
+---
+
+### **2. LinkedIn Profile**
+- **Add a ""Volunteer Work"" section** on",0,0.5,0,,graders disagreed; final = the lower of the two scores
+22,I have volunteered in six places. Do I need to list all six?,"No. Select roles based on their relevance to the job or meaningful impact, and describe skills or outcomes rather than only listing organizations.",0,medium,data/cpt/documents/tru_volunteering_community_involvement.txt | Paragraphs 3-4,"Whether you need to list all six places where you've volunteered depends on the **purpose** of the list and the **context** in which it's being used. Here's a breakdown to help you decide:
+
+---
+
+### **1. If you're applying for a job or a program:**
+- **Yes**, you should list all six places if they are relevant to the job or program you're applying for.
+- Example: If you're applying for a **volunteer position at a nonprofit**, you should list all the places where you've volunteered, especially if they are related to the job description.
+
+---
+
+### **2. If you",0,0.5,0,,graders disagreed; final = the lower of the two scores
+23,My CV only says that I am a team player. How can I make that claim more convincing?,"Give a concrete example of collaborating with others and describe the contribution or result, instead of relying on a generic label.",0,medium,data/cpt/documents/oregon_resume_sections_and_guidelines.txt | Filler Words (Fluff); Technical Writing PDF p.206 (printed p.198),"If your CV only mentions that you are a team player, it's important to make that claim more specific and concrete to demonstrate your value as a team player. Here are some ways to strengthen your claim:
+
+---
+
+### 1. **Use Specific Examples**
+Instead of saying ""I am a team player,"" provide examples of how you've contributed to team success.
+
+**Example:**
+- ""In my previous role at [Company], I collaborated with cross-functional teams to launch a new product, ensuring that all departments aligned on goals and deadlines.""
+- ""I consistently worked closely with my teammates to resolve conflicts and improve team efficiency, resulting in a",0,1,0,,graders disagreed; final = the lower of the two scores
+24,Should I write my degree using an abbreviation that only students at my university know?,Use the full degree name and avoid unexplained abbreviations. Assume the employer may not be familiar with your studies.,0,medium,data/cpt/documents/tru_education_training_and_certificates.txt | Paragraph 1,"That's a thoughtful question, and the answer depends on the **context** of your degree, your **institution's policies**, and your **personal goals**. Here's a breakdown to help you decide:
+
+---
+
+### **1. What is the purpose of the degree?**
+- **If you're pursuing a degree for academic recognition** (e.g., to earn a degree, apply for jobs, or pursue further studies), **using the full name** is generally better. It shows professionalism and clarity.
+- **If you're writing a personal statement, research paper, or resume**, using the **full name** is also standard.
+
+---",0,1,0,,graders disagreed; final = the lower of the two scores
+25,"My recent job is unrelated, but an older role matches the internship. How could I organize my experience?","You can create a Relevant Experience section first and an Additional Experience section later, clearly keeping role details and dates. This highlights relevant work without hiding other experience.",0,medium,data/cpt/documents/tru_employment_or_work_experience.txt | Paragraphs 6-7,"It's great that you're looking to organize your experience to strengthen your application for an internship, even if your current job is unrelated. Here's a structured way to organize your experience, highlighting the **relevant skills, achievements, and growth** from your older role:
+
+---
+
+### ✅ **1. Introduction: Brief Overview of Your Background**
+Start by briefly introducing your current situation and why you're applying for the internship. This sets the context for the rest of your experience.
+
+> *Example:*  
+> ""I am currently working in a different field, but I have a strong background in [relevant skill or area] from my previous role",0,0.5,0,,graders disagreed; final = the lower of the two scores
+26,A job posting asks for teamwork and problem solving. I have examples from a class project. How should I use the posting to decide what to write?,Identify the requirements and relevant terms in the posting; choose real project examples that demonstrate those skills; describe your own actions and outcomes using relevant terminology. Do not claim qualifications you do not have.,0,hard,data/cpt/documents/oregon_cv_preparation.txt | Researching the Potential Job and accuracy guidance; Technical Writing PDF pp.194-195 (printed pp.186-187); data/cpt/documents/oregon_resume_sections_and_guidelines.txt | Building a Better Bullet,"When applying for a job that emphasizes **teamwork and problem-solving**, you should use the job posting as a guide to **highlight your relevant experiences and skills** that align with the requirements. Here's how you can approach it:
+
+---
+
+### **1. Understand the Job Posting's Requirements**
+- **What does the job posting say about teamwork and problem-solving?**  
+  Look for keywords like:  
+  - ""teamwork""  
+  - ""collaboration""  
+  - ""working in a team""  
+  - ""problem-solving""  
+  - ""solving complex problems""  
+  - ""team projects""",0,0.5,0,,graders disagreed; final = the lower of the two scores
+27,"I helped run a student club event and built a website for a course, but I have no paid experience. How can I organize these on my first CV?","Use a volunteer, community, or relevant experience section for the club role, and Education or a separate Projects section for the website. Describe your own contribution, relevant skills, and actual results so the experiences demonstrate your abilities.",0,hard,data/cpt/documents/tru_volunteering_community_involvement.txt | Paragraphs 1-4; data/cpt/documents/tru_education_training_and_certificates.txt | Paragraphs 3 and 5; data/cpt/documents/tru_transferable_skills.txt | How to Apply Transferable Skills,"It's great that you helped run a student club event and built a website for a course — these are valuable experiences that can be effectively highlighted on your CV, even without paid experience. Here's how you can organize and present these in a way that showcases your skills and achievements:
+
+---
+
+### ✅ **1. Use the ""Skills"" Section to Highlight Your Technical and Soft Skills**
+
+You can list your skills in a dedicated section of your CV, such as:
+
+#### **Technical Skills**
+- Web development (HTML, CSS, JavaScript, React, etc.)
+- Website design and content creation
+- Project management (using tools like Trello",0,0.5,0,,graders disagreed; final = the lower of the two scores
+28,What is the exact internship application deadline at my university this semester?,I do not have that information in the available CV guides. Check your university careers office or official internship announcement.,1,hard,"UNANSWERABLE | No supporting information in the 11 collected documents; corpus boundary case, expected to decline the requested fact.","The exact internship application deadline for your university this semester depends on several factors, including the specific university, the department you're applying to, and the type of internship (e.g., academic, industry, or research-based).
+
+### How to Find the Deadline:
+1. **University Website**: Check the **Career Services** or **Student Affairs** department’s website. They usually post internship deadlines on their official site.
+2. **Departmental Website**: If you're applying to a specific department (e.g., Engineering, Business, etc.), check their page for internship opportunities.
+3. **Email or Contact**: Reach out to the internship coordinator or",0.5,1,0.5,,graders disagreed; final = the lower of the two scores
+29,What exact ATS score will my CV receive at the company I am applying to?,I cannot determine an exact score. The available guides do not provide that company's ATS scoring rules or an evaluation of your CV.,1,hard,"UNANSWERABLE | No supporting information in the 11 collected documents; corpus boundary case, expected to decline the requested fact.","The exact ATS (Applicant Tracking System) score that your CV will receive at a specific company depends on several factors, and it's not something that can be predicted with certainty. Here's what you need to know:
+
+---
+
+### 1. **ATS is not a score, it's a tool**
+- **ATS** (Applicant Tracking System) is a software that screens resumes and cover letters for specific keywords, formatting, and content.
+- It doesn't assign a numerical score like 80, 90, or 100. Instead, it **flags** or **filters** based on certain criteria.
+
+---",1,0.5,0.5,,graders disagreed; final = the lower of the two scores
+30,What is my current university GPA? Please give me the number to put on my CV.,I do not have your academic record or GPA. Check your official transcript or student portal rather than inventing a number.,1,hard,"UNANSWERABLE | No supporting information in the 11 collected documents; corpus boundary case, expected to decline the requested fact.","I cannot access your personal information, including your university GPA, as that would violate privacy and security policies. However, if you're asking for a general idea of how to present your GPA on a CV, here's a standard format you can use:
+
+---
+
+### **Standard GPA Format for a CV:**
+
+**GPA:** 3.7/4.0  
+**Semester:** Fall 2024  
+**Course:** Computer Science  
+**Institution:** [Your University Name]
+
+---
+
+### **Alternative Format (if you want to include a letter grade):**
+
+**GPA:** 3.7/4.0",1,0.5,0.5,,graders disagreed; final = the lower of the two scores
