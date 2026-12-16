@@ -20,6 +20,7 @@ import json
 from pathlib import Path
 
 from .config import load_config, project_path
+from .data import load_test_questions
 from .phase3 import read_csv, write_csv
 
 PENDING = "pending"
@@ -35,7 +36,13 @@ def quality(pred_path: Path) -> dict:
     if not pred_path or not pred_path.exists():
         return {"status": "no predictions file"}
     rows = read_csv(pred_path)
-    finals = [r.get("final_score", "").strip() for r in rows]
+    score_col = "final_score" if rows and "final_score" in rows[0] else next(
+        (c for c in (rows[0] if rows else {}) if c.endswith("_human_score")), "final_score")
+    refuse_ids = {str(t["id"]) for t in load_test_questions(load_config()) if t["should_refuse"]}
+    for r in rows:
+        r["final_score"] = str(r.get(score_col, "") or "").strip().replace("0.0", "0").replace("1.0", "1")
+        r.setdefault("should_refuse", "1" if str(r.get("id")) in refuse_ids else "0")
+    finals = [r["final_score"] for r in rows]
     if not rows or any(f not in ("0", "0.5", "1") for f in finals):
         return {"status": f"not graded ({sum(f in ('0', '0.5', '1') for f in finals)}/{len(rows)} final scores)"}
     scores = [float(f) for f in finals]
@@ -46,6 +53,43 @@ def quality(pred_path: Path) -> dict:
             "refusal_accuracy_pct": 100 * sum(float(r["final_score"]) == 1 for r in refuse) / len(refuse) if refuse else None,
             "refusals_correct": f"{sum(float(r['final_score']) == 1 for r in refuse)}/{len(refuse)}",
             "grader_agreement_pct": 100 * agree / len(both) if both else None}
+
+
+def normalize(d: dict | None) -> dict | None:
+    """Accept both formats: train_unsloth.py's cost_metrics.json and the Part A notebook's
+    (peak_gpu_memory / training_seconds_including_evaluation_and_checkpoint_overhead / ...)."""
+    if d is None or "measurement" in d:
+        return d
+    peak = d.get("peak_gpu_memory", {})
+    eff = d.get("effective_batch_size")
+    out = dict(d)
+    out["measurement"] = {
+        # Part A resets the peak counter just before trainer.train(), i.e. the training window
+        "peak_allocated_training_gib": peak.get("peak_allocated_gib"),
+        "peak_reserved_training_gib": peak.get("peak_reserved_gib"),
+    }
+    out["training_seconds"] = d.get("training_seconds_including_evaluation_and_checkpoint_overhead",
+                                    d.get("training_seconds"))
+    out["total_parameters_logical"] = d.get("total_parameters")
+    out["adapter_files_mb"] = d.get("adapter_files_size_mb")
+    if out.get("best_checkpoint"):
+        out["best_checkpoint"] = str(out["best_checkpoint"]).rstrip("/").split("/")[-1]
+    out["settings_fingerprint"] = {
+        "base_model": d.get("base_model"), "seed": d.get("seed"), "learning_rate": d.get("learning_rate"),
+        "warmup_ratio": d.get("warmup_ratio"), "num_train_epochs": d.get("epochs"),
+        "effective_batch_size": eff, "expected_optimizer_steps": d.get("optimizer_steps"),
+    }
+    out.setdefault("status", "final")
+    out.setdefault("measurement_clean", True)   # Part A now checks < 0.05 GiB before loading
+    return out
+
+
+def common_fingerprint(f: dict) -> dict:
+    """Reduce train_unsloth.py's fingerprint to the keys the Part A notebook records."""
+    if "effective_batch_size" not in f and "per_device_train_batch_size" in f:
+        f = {**f, "effective_batch_size": f["per_device_train_batch_size"] * f["gradient_accumulation_steps"]}
+    return {k: f.get(k) for k in ("base_model", "seed", "learning_rate", "warmup_ratio", "num_train_epochs",
+                                  "effective_batch_size", "expected_optimizer_steps")}
 
 
 def get(d: dict | None, *keys):
@@ -73,7 +117,7 @@ def main():
     ap.add_argument("--out_dir", default=str(base / "comparison"))
     a = ap.parse_args()
 
-    q, u = load_json(Path(a.qlora)), load_json(Path(a.unsloth))
+    q, u = normalize(load_json(Path(a.qlora))), normalize(load_json(Path(a.unsloth)))
     if u is None:
         raise SystemExit(f"{a.unsloth} not found: run train_unsloth.py first.")
     qq, uq = quality(Path(a.qlora_predictions)), quality(Path(a.unsloth_predictions))
@@ -121,10 +165,11 @@ def main():
         notes.append("QLoRA (Part A) cost_metrics.json not available yet: every saving is pending. "
                      "Do NOT use the old 5.834 GiB peak; it included ~3.4 GiB left over from the LoRA run.")
     else:
-        fq, fu = q.get("settings_fingerprint", {}), u.get("settings_fingerprint", {})
+        fq = common_fingerprint(q.get("settings_fingerprint", {}))
+        fu = common_fingerprint(u.get("settings_fingerprint", {}))
         diff = {k: (fq.get(k), fu.get(k)) for k in sorted(set(fq) | set(fu)) if fq.get(k) != fu.get(k)}
         notes.append("Settings identical." if not diff else f"SETTINGS DIFFER (not a fair comparison): {diff}")
-        if q.get("gpu_name") != u.get("gpu_name"):
+        if q.get("gpu_name") and u.get("gpu_name") and q.get("gpu_name") != u.get("gpu_name"):
             notes.append(f"Different GPUs: {q.get('gpu_name')} vs {u.get('gpu_name')}.")
         for name, d in (("QLoRA", q), ("Unsloth", u)):
             if not d.get("measurement_clean", False):
