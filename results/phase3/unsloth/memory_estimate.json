@@ -1,5 +1,5 @@
 {
-  "written_before_training": "2026-12-09 01:15:55",
+  "written_before_training": "2026-12-16 04:24:22",
   "inputs": {
     "quantized_linear_parameters": 1409286144,
     "embedding_parameters": 311164928,

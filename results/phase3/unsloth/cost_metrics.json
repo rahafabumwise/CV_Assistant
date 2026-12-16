@@ -1,6 +1,6 @@
 {
   "run": "unsloth",
-  "status": "provisional",
+  "status": "final",
   "method": "QLoRA with Unsloth",
   "base_model": "Qwen/Qwen3-1.7B",
   "gpu_name": "Tesla T4",
@@ -9,7 +9,7 @@
     "torch": "2.14.1+cu130",
     "transformers": "4.57.1",
     "peft": "0.18.0",
-    "bitsandbytes": "0.50.2",
+    "bitsandbytes": "0.51.0",
     "unsloth": "2026.12.5",
     "unsloth_zoo": "2026.12.4",
     "accelerate": "1.11.0"
@@ -35,33 +35,33 @@
     "embeddings_fp32": 2.226
   },
   "estimate_minus_measured_training_peak_gib": -2.7394,
-  "training_seconds": 215.81,
-  "training_minutes": 3.6,
-  "trainer_train_runtime_s": 215.2819,
-  "optimizer_steps": 114,
-  "expected_optimizer_steps": 114,
-  "final_train_loss_reported_by_trainer": 1.6614500681559246,
+  "training_seconds": 218.28,
+  "training_minutes": 3.64,
+  "trainer_train_runtime_s": 217.7399,
+  "optimizer_steps": 57,
+  "expected_optimizer_steps": 57,
+  "final_train_loss_reported_by_trainer": 1.752501788892244,
   "validation_losses": [
     {
-      "step": 38,
+      "step": 19,
       "epoch": 1.0,
-      "eval_loss": 0.9433141350746155
+      "eval_loss": 0.9805206060409546
     },
     {
-      "step": 76,
+      "step": 38,
       "epoch": 2.0,
-      "eval_loss": 0.8953272104263306
+      "eval_loss": 0.9041885137557983
     },
     {
-      "step": 114,
+      "step": 57,
       "epoch": 3.0,
-      "eval_loss": 0.9072633385658264
+      "eval_loss": 0.9131782054901123
     }
   ],
-  "best_validation_loss": 0.8953272104263306,
-  "best_checkpoint": "checkpoint-76",
-  "best_step": 76,
-  "re_evaluated_best_validation_loss": 0.8953272104263306,
+  "best_validation_loss": 0.9041885137557983,
+  "best_checkpoint": "checkpoint-38",
+  "best_step": 38,
+  "re_evaluated_best_validation_loss": 0.9041885137557983,
   "adapter_files_mb": 66.551,
   "adapter_folder_mb": 81.702,
   "adapter_local_path": "/content/phase3_work/unsloth/adapter",
@@ -87,16 +87,16 @@
     "compute_dtype": "float16",
     "num_train_epochs": 3,
     "per_device_train_batch_size": 1,
-    "gradient_accumulation_steps": 8,
-    "learning_rate": 0.0001,
+    "gradient_accumulation_steps": 16,
+    "learning_rate": 0.0002,
     "weight_decay": 0.01,
-    "warmup_ratio": 0.05,
+    "warmup_ratio": 0.1,
     "lr_scheduler_type": "linear",
     "max_grad_norm": 1.0,
     "optim": "adamw_torch",
     "fp16": true,
     "eval_strategy": "epoch",
-    "expected_optimizer_steps": 114
+    "expected_optimizer_steps": 57
   },
   "quality": "fill in from graded test_predictions.csv (python -m src.phase3_compare)"
 }
