@@ -1,0 +1,26 @@
+{
+  "repo": "cv-assistant-team11/cv-assistant-gguf",
+  "url": "https://huggingface.co/cv-assistant-team11/cv-assistant-gguf",
+  "private": true,
+  "status": "final",
+  "uploaded_by": "rahafabumwise",
+  "commit": "4c3425b3884cc714c11641fad806656486723155",
+  "time": "2026-12-16 10:50:41",
+  "files": {
+    "team11-qwen3-1.7b-cv-assistant-Q4_K_M.gguf": {
+      "local_bytes": 1107414592,
+      "remote_bytes": 1107414592,
+      "size_matches": true
+    },
+    "README.md": {
+      "local_bytes": 1060,
+      "remote_bytes": 1060,
+      "size_matches": true
+    },
+    "gguf_metadata.json": {
+      "local_bytes": 4874,
+      "remote_bytes": 4874,
+      "size_matches": true
+    }
+  }
+}

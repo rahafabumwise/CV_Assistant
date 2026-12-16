@@ -1,0 +1,80 @@
+{
+  "status": "final",
+  "adapter": "cv-assistant-team11/cv-assistant-qlora",
+  "method": "qlora",
+  "base_model": "Qwen/Qwen3-1.7B",
+  "merge_base_dtype": "float16",
+  "device": "cuda",
+  "tokenizer_source": "adapter",
+  "verified_question_ids": [
+    "1",
+    "6",
+    "16",
+    "28"
+  ],
+  "generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 128,
+    "enable_thinking": false
+  },
+  "adapter_checks": {
+    "adapter_base_model": "Qwen/Qwen3-1.7B",
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "matches_config": true
+  },
+  "standalone_check": {
+    "adapter_config_json_present": false,
+    "lora_weights_in_state_dict": false,
+    "model_class": "Qwen3ForCausalLM",
+    "files": [
+      "added_tokens.json",
+      "chat_template.jinja",
+      "config.json",
+      "cv_assistant_merge_info.json",
+      "generation_config.json",
+      "merges.txt",
+      "model.safetensors",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+    ],
+    "size_gb": 3.22,
+    "ok": true
+  },
+  "merged_dir": "/content/phase3_work/deployment/merged",
+  "identical_answers_before_vs_after_merge": "4/4",
+  "same_top1_next_token": "4/4",
+  "max_next_token_logit_diff": 0.03125,
+  "identical_answers_merged_vs_reloaded": "4/4",
+  "four_bit_base_comparison": "0/4 identical (difference caused by the base precision, not by merging)",
+  "verdict": "PASS: merged model gives exactly the same answers as the adapter",
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.1",
+    "peft": "0.18.0",
+    "accelerate": "1.11.0",
+    "bitsandbytes": "0.51.0",
+    "tokenizers": "0.22.1",
+    "trl": null,
+    "unsloth": null,
+    "unsloth_zoo": null,
+    "xformers": null,
+    "triton": "3.8.0",
+    "huggingface-hub": "0.36.2",
+    "safetensors": "0.8.0",
+    "datasets": "5.0.1"
+  }
+}
