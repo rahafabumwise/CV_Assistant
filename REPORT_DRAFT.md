@@ -34,14 +34,14 @@
   - Next-token objective on 512-token blocks, learning rate 5e-5, batch 2, up to 3 epochs.
   - Held-out loss is measured after every epoch, and training stops when it rises.
   - **Held-out perplexity: 21.05 (base) → 19.37 (best CPT checkpoint).** Held-out perplexity improved by 1.68 points on the unseen CV documents.
-  - *Figure 1:* [أدرجي هنا صورة cpt_loss_curve.png]
+  
 - **SFT:**
   - Starts from the selected CPT checkpoint.
   - Chat template `<|user|>\n{question}\n<|assistant|>\n{answer}<|end|>`, with the 3 markers added as special tokens.
   - Loss on the answer tokens and `<|end|>` only; question and padding tokens are masked with -100.
   - Learning rate 1e-4, batch 8, 3 epochs; we keep the epoch with the lowest validation loss.
   - **Held-out perplexity after SFT:** 39.54 (rises on raw document text as SFT shifts the output distribution toward concise Q&A responses ending in `<|end|>`).
-  - *Figure 2:* [أدرجي هنا صورة sft_loss_curve.png]
+  
 
 ## 4. Scoring
 - **Setup:** all three models answer the 30 test questions through the same function in `score.py`, with greedy decoding and at most 128 new tokens.
@@ -88,6 +88,5 @@ Examples (real cases from `results/grading/sft_final.csv`):
 - Added 15 on-topic "I don't have that information" SFT pairs because the original refusals were all off-topic.
 - SFT learning rate 1e-4 instead of 5e-5 so the new template tokens are learned; best epoch chosen by validation loss.
 
-**Contributions.** **Rahaf Abu Muwais:** Collected and cleaned the 20 CV documents, created the 335 SFT pairs, implemented the training and evaluation scripts (`train_cpt.py`, `train_sft.py`, `score.py`), and completed Grader 1 scoring. **Mariam Al-Tibi:** Configured and executed the GPU training and evaluation pipeline, performed Grader 2 scoring, resolved grading disagreements and SFT error categorization, and compiled the final results. **Raja Ibrahim:** Assisted with formatting the final report.
+**Contributions.** **Rahaf Abu Mwise:** Collected and cleaned the 20 CV documents, created the 335 SFT pairs, implemented the training and evaluation scripts (`train_cpt.py`, `train_sft.py`, `score.py`), and completed Grader 1 scoring. **Mariam Al-Tibi:** Configured and executed the GPU training and evaluation pipeline, performed Grader 2 scoring, resolved grading disagreements and SFT error categorization, and compiled the final results. **Raja Ibrahim:** Assisted with formatting the final report.
 
-**Contributions.** [Name]: […]. [Name]: […].
