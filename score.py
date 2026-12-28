@@ -1,31 +1,4 @@
-"""Run the three models on the 30 test questions and score them.
-
-Three steps, so two people can grade independently:
-
-  1) python score.py generate
-       - asks base, cpt and sft the 30 questions through ONE function
-         (src.modeling.generate_answer) with the same greedy settings
-       - measures held-out perplexity of each model on the CPT held-out document
-       - writes results/answers_<model>.csv and blank grading sheets
-         results/grading/<model>_grader1.csv and _grader2.csv
-
-  2) Each grader fills the `score` column of THEIR sheet (1 / 0.5 / 0) without
-     looking at the other sheet. Then:
-     python score.py agree
-       - reports how often the two graders agreed at first
-       - writes results/grading/<model>_final.csv with agreed scores filled in and
-         disagreements left blank to settle together (+ error_category for the SFT model)
-
-  3) Fill the blanks in the *_final.csv files, then:
-     python score.py summarize --show 6,16,28
-       - writes results/results_<model>.csv (question, expected, answer, score, note)
-       - writes results/summary.json and results/scoreboard_rows.md
-       - prints the SFT error-analysis counts and 3 questions side by side
-
-For the demo video:
-     python score.py ask "Should I list my newest or oldest job first?"
-       - prints the answer of all three models to one question (same function, same settings)
-
+"""
 Options: --models base,cpt  (subset)   --force  (overwrite filled grading sheets)
 Every step also copies results/ to <paths.output_dir>/results on Google Drive.
 """
