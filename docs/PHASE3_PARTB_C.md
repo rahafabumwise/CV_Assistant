@@ -1,6 +1,6 @@
 # Phase 3 — Part B (Unsloth) and Part C Steps 1–2 (merge + GGUF): guide and hand-over
 
-Owner of this work: the Part B / Part C member. Scope: **Part B** (QLoRA with Unsloth), **Part C Step 1** (merge the best
+Owner of this work: Rahaf Abu Mwise. Scope: **Part B** (QLoRA with Unsloth), **Part C Step 1** (merge the best
 Part A adapter into the fp16 base model and verify it), **Part C Step 2** (Q4_K_M GGUF, private upload).
 Not in scope: Part A training, Ollama / LM Studio deployment, the full Part D scoring and error analysis.
 
