@@ -3,7 +3,7 @@
 ## 1. Team and roles
 | Member | Phase 2 role |
 |---|---|
-| Rahaf Abu Muwais | Product lead & Data lead |
+| Rahaf Abu Mwise | Product lead & Data lead |
 | Mariam Al-Tibi | Engineering lead & Evaluation lead |
 | Raja Ibrahim | Documentation & Presentation support |
 
