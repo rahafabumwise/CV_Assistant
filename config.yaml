@@ -77,12 +77,10 @@ generation:
 # Phase 3 — LoRA, QLoRA, Unsloth and local deployment
 # Everything above this line is Phase 2 and is NOT changed by Phase 3.
 # train_unsloth.py and merge_and_convert.py read ONLY this block (plus `seed`, `paths`
-# and `generation` above). If the Part A settings change, edit them HERE, once.
 # One-run overrides also work:  python train_unsloth.py --set phase3.training.learning_rate=2e-4
 # =====================================================================================
 phase3:
-  # "provisional" until the Part A owner confirms the final settings, then "final".
-  # Every result file records this value, so provisional numbers are never mistaken for final ones.
+
   part_a_config_status: final        # Part A revised notebook (Dec 2026): professor's settings, both runs redone
 
   base_model: Qwen/Qwen3-1.7B   # the same model for every Phase 3 run
